@@ -1,0 +1,48 @@
+
+\documentclass{article}
+% 必需宏包（Overleaf编译表格的核心依赖）
+\usepackage{booktabs}       % 三线表（toprule/midrule/bottomrule）
+\usepackage{textcomp}       % 破折号\textemdash
+\usepackage{geometry}       % 调整页面边距
+\geometry{a4paper, margin=2.5cm}  % A4纸，边距2.5cm
+
+\begin{document}
+
+% 旋转表格：避免7列表格横向溢出
+\begin{sidewaystable}
+\centering
+[htbp]
+\caption{G7 Panel Break Detection Results alpha=0.1 lag=3}
+\label{tab:structural_breaks}
+\begin{tabular}{lcccccc}
+\toprule
+ & 2007-07-02 & 2010-07-02 & 2013-07-02 & 2016-07-02 & 2019-07-02 & 2022-07-02 \\
+Variable Pair &  &  &  &  &  &  \\
+\midrule
+CA\_DE & 2008-08-28 & 2011-09-06 & 2014-09-30 & 2018-10-18 & \textemdash & 2024-12-24 \\
+CA\_IT & 2008-07-31 & 2011-09-14 & \textemdash & \textemdash & \textemdash & 2024-11-07 \\
+CA\_FR & 2008-08-18 & 2011-09-14 & 2014-09-30 & \textemdash & \textemdash & 2025-02-27 \\
+CA\_USA & 2008-08-18 & 2011-08-01 & 2014-12-01 & 2018-02-05 & \textemdash & 2023-09-26 \\
+CA\_UK & 2008-08-08 & \textemdash & \textemdash & \textemdash & \textemdash & 2025-03-28 \\
+CA\_JP & 2008-09-24 & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+DE\_IT & 2008-09-10 & 2011-07-18 & 2016-06-21 & 2018-02-28 & \textemdash & \textemdash \\
+DE\_FR & 2008-09-16 & 2011-08-03 & 2015-01-09 & 2018-01-29 & 2022-07-14 & \textemdash \\
+DE\_USA & 2008-09-24 & 2011-08-01 & \textemdash & 2018-03-20 & 2021-03-03 & \textemdash \\
+DE\_UK & 2008-09-10 & 2011-07-28 & 2014-08-12 & \textemdash & 2022-02-24 & \textemdash \\
+DE\_JP & 2008-09-24 & 2011-10-11 & \textemdash & \textemdash & \textemdash & 2025-04-01 \\
+IT\_FR & 2008-09-24 & 2011-07-18 & 2014-09-30 & \textemdash & \textemdash & \textemdash \\
+IT\_USA & 2008-09-24 & 2011-08-03 & 2015-03-11 & 2019-01-02 & 2021-03-03 & 2024-11-05 \\
+IT\_UK & 2008-09-24 & 2011-07-18 & 2014-12-11 & 2018-04-02 & \textemdash & 2025-03-11 \\
+IT\_JP & 2008-09-24 & \textemdash & \textemdash & \textemdash & \textemdash & 2025-04-01 \\
+FR\_USA & 2008-09-24 & 2011-08-01 & \textemdash & 2018-03-14 & 2020-11-04 & 2024-07-15 \\
+FR\_UK & 2008-10-21 & 2012-08-28 & 2014-08-20 & 2018-05-18 & 2022-03-04 & 2024-12-31 \\
+FR\_JP & 2008-09-24 & \textemdash & \textemdash & \textemdash & \textemdash & 2025-04-01 \\
+USA\_UK & 2008-09-24 & 2011-08-03 & 2016-06-06 & 2018-02-06 & 2021-12-30 & \textemdash \\
+USA\_JP & 2008-09-24 & \textemdash & \textemdash & \textemdash & \textemdash & 2024-08-01 \\
+UK\_JP & 2008-09-24 & \textemdash & \textemdash & \textemdash & \textemdash & 2024-08-08 \\
+\bottomrule
+\end{tabular}
+
+\end{sidewaystable}
+
+\end{document}

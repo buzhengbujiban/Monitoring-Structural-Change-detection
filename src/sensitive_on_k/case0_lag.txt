@@ -1,0 +1,1 @@
+size test, countfail=179, m=100, q=2, a=2.795483482915183, lag=2

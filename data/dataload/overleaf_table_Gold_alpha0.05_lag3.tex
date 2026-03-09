@@ -1,0 +1,34 @@
+
+\documentclass{article}
+% 必需宏包（Overleaf编译表格的核心依赖）
+\usepackage{booktabs}       % 三线表（toprule/midrule/bottomrule）
+\usepackage{textcomp}       % 破折号\textemdash
+\usepackage{geometry}       % 调整页面边距
+\geometry{a4paper, margin=2.5cm}  % A4纸，边距2.5cm
+
+\begin{document}
+
+% 旋转表格：避免7列表格横向溢出
+\begin{sidewaystable}
+\centering
+[htbp]
+\caption{Structural Break Detection Results: VAR Model Analysis}
+\label{tab:structural_breaks}
+\begin{tabular}{lcccccc}
+\toprule
+ & 2007-07-02 & 2010-07-02 & 2013-07-02 & 2016-07-02 & 2019-07-02 & 2022-07-02 \\
+Variable Pair &  &  &  &  &  &  \\
+\midrule
+USA\_GOLD & 2008-09-24 & 2011-08-03 & 2015-08-19 & \textemdash & \textemdash & \textemdash \\
+GOLD\_JP & 2008-11-05 & \textemdash & \textemdash & \textemdash & 2020-08-07 & \textemdash \\
+CA\_GOLD & \textemdash & 2011-08-03 & 2015-01-05 & \textemdash & \textemdash & \textemdash \\
+DE\_GOLD & \textemdash & 2011-08-03 & \textemdash & \textemdash & \textemdash & \textemdash \\
+IT\_GOLD & \textemdash & 2011-07-18 & \textemdash & 2018-06-12 & \textemdash & \textemdash \\
+FR\_GOLD & \textemdash & 2011-08-03 & 2015-10-12 & 2018-08-02 & \textemdash & \textemdash \\
+UK\_GOLD & \textemdash & 2011-08-03 & \textemdash & \textemdash & \textemdash & \textemdash \\
+\bottomrule
+\end{tabular}
+
+\end{sidewaystable}
+
+\end{document}

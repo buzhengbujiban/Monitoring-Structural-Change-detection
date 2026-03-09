@@ -1,0 +1,83 @@
+size test, countfail=0, size=0.0, m=100, q=2, a=2.795483482915183, lag=2
+size test, countfail=0, size=0.0, m=100, q=2, a=2.795483482915183, lag=3
+size test, countfail=0, size=0.0, m=100, q=2, a=2.795483482915183, lag=4
+size test, countfail=59, size=0.019666666666666666, m=100, q=2, a=2.5002777108094048, lag=2
+size test, countfail=0, size=0.0, m=100, q=2, a=2.5002777108094048, lag=3
+size test, countfail=0, size=0.0, m=100, q=2, a=2.5002777108094048, lag=4
+size test, countfail=0, size=0.0, m=100, q=3, a=2.795483482915183, lag=2
+size test, countfail=0, size=0.0, m=100, q=3, a=2.795483482915183, lag=3
+size test, countfail=0, size=0.0, m=100, q=3, a=2.795483482915183, lag=4
+size test, countfail=0, size=0.0, m=100, q=3, a=2.5002777108094048, lag=2
+size test, countfail=0, size=0.0, m=100, q=3, a=2.5002777108094048, lag=3
+size test, countfail=0, size=0.0, m=100, q=3, a=2.5002777108094048, lag=4
+size test, countfail=0, size=0.0, m=100, q=6, a=2.795483482915183, lag=2
+power test, countfail=1344, power=0.448, m=100, q=6, a=2.795483482915183, hit/countfail=120.0, lag=2, q1=120.0, median=120.0, q3=120.0, mean=120.0, std=0.0, cv=0.0, arl=9.999999999999986
+size test, countfail=0, size=0.0, m=100, q=6, a=2.795483482915183, lag=3
+power test, countfail=1344, power=0.448, m=100, q=6, a=2.795483482915183, hit/countfail=119.0, lag=3, q1=119.0, median=119.0, q3=119.0, mean=119.0, std=0.0, cv=0.0, arl=8.999999999999986
+size test, countfail=0, size=0.0, m=100, q=6, a=2.795483482915183, lag=4
+power test, countfail=1344, power=0.448, m=100, q=6, a=2.795483482915183, hit/countfail=118.0, lag=4, q1=118.0, median=118.0, q3=118.0, mean=118.0, std=0.0, cv=0.0, arl=7.999999999999986
+size test, countfail=0, size=0.0, m=100, q=6, a=2.5002777108094048, lag=2
+power test, countfail=1344, power=0.448, m=100, q=6, a=2.5002777108094048, hit/countfail=120.0, lag=2, q1=120.0, median=120.0, q3=120.0, mean=120.0, std=0.0, cv=0.0, arl=9.999999999999986
+size test, countfail=0, size=0.0, m=100, q=6, a=2.5002777108094048, lag=3
+power test, countfail=1344, power=0.448, m=100, q=6, a=2.5002777108094048, hit/countfail=119.0, lag=3, q1=119.0, median=119.0, q3=119.0, mean=119.0, std=0.0, cv=0.0, arl=8.999999999999986
+size test, countfail=0, size=0.0, m=100, q=6, a=2.5002777108094048, lag=4
+size test, countfail=0, size=0.0, m=200, q=2, a=2.795483482915183, lag=2
+size test, countfail=0, size=0.0, m=200, q=2, a=2.795483482915183, lag=3
+size test, countfail=0, size=0.0, m=200, q=2, a=2.795483482915183, lag=4
+size test, countfail=0, size=0.0, m=200, q=2, a=2.5002777108094048, lag=2
+size test, countfail=0, size=0.0, m=200, q=2, a=2.5002777108094048, lag=3
+size test, countfail=0, size=0.0, m=200, q=2, a=2.5002777108094048, lag=4
+size test, countfail=0, size=0.0, m=200, q=3, a=2.795483482915183, lag=2
+power test, countfail=1344, power=0.448, m=200, q=3, a=2.795483482915183, hit/countfail=350.0, lag=2, q1=350.0, median=350.0, q3=350.0, mean=350.0, std=0.0, cv=0.0, arl=129.99999999999997
+size test, countfail=0, size=0.0, m=200, q=3, a=2.795483482915183, lag=3
+power test, countfail=1344, power=0.448, m=200, q=3, a=2.795483482915183, hit/countfail=337.0, lag=3, q1=337.0, median=337.0, q3=337.0, mean=337.0, std=0.0, cv=0.0, arl=116.99999999999997
+size test, countfail=0, size=0.0, m=200, q=3, a=2.795483482915183, lag=4
+power test, countfail=1344, power=0.448, m=200, q=3, a=2.795483482915183, hit/countfail=553.0, lag=4, q1=553.0, median=553.0, q3=553.0, mean=553.0, std=0.0, cv=0.0, arl=333.0
+size test, countfail=0, size=0.0, m=200, q=3, a=2.5002777108094048, lag=2
+power test, countfail=1344, power=0.448, m=200, q=3, a=2.5002777108094048, hit/countfail=299.0, lag=2, q1=299.0, median=299.0, q3=299.0, mean=299.0, std=0.0, cv=0.0, arl=78.99999999999997
+size test, countfail=0, size=0.0, m=200, q=3, a=2.5002777108094048, lag=3
+power test, countfail=1344, power=0.448, m=200, q=3, a=2.5002777108094048, hit/countfail=297.0, lag=3, q1=297.0, median=297.0, q3=297.0, mean=297.0, std=0.0, cv=0.0, arl=76.99999999999997
+size test, countfail=0, size=0.0, m=200, q=3, a=2.5002777108094048, lag=4
+power test, countfail=1344, power=0.448, m=200, q=3, a=2.5002777108094048, hit/countfail=348.0, lag=4, q1=348.0, median=348.0, q3=348.0, mean=348.0, std=0.0, cv=0.0, arl=127.99999999999997
+size test, countfail=0, size=0.0, m=200, q=6, a=2.795483482915183, lag=2
+size test, countfail=0, size=0.0, m=200, q=6, a=2.795483482915183, lag=3
+size test, countfail=0, size=0.0, m=200, q=6, a=2.795483482915183, lag=4
+size test, countfail=0, size=0.0, m=200, q=6, a=2.5002777108094048, lag=2
+size test, countfail=1327, size=0.44233333333333336, m=200, q=6, a=2.5002777108094048, lag=3
+size test, countfail=0, size=0.0, m=200, q=6, a=2.5002777108094048, lag=4
+size test, countfail=0, size=0.0, m=400, q=2, a=2.795483482915183, lag=2
+power test, countfail=1656, power=0.552, m=400, q=2, a=2.795483482915183, hit/countfail=523.0, lag=2, q1=523.0, median=523.0, q3=523.0, mean=523.0, std=0.0, cv=0.0, arl=82.99999999999994
+size test, countfail=0, size=0.0, m=400, q=2, a=2.795483482915183, lag=3
+power test, countfail=2712, power=0.904, m=400, q=2, a=2.795483482915183, hit/countfail=514.0, lag=3, q1=514.0, median=514.0, q3=514.0, mean=514.0, std=0.0, cv=0.0, arl=73.99999999999994
+size test, countfail=0, size=0.0, m=400, q=2, a=2.795483482915183, lag=4
+power test, countfail=1656, power=0.552, m=400, q=2, a=2.795483482915183, hit/countfail=509.0, lag=4, q1=509.0, median=509.0, q3=509.0, mean=509.0, std=0.0, cv=0.0, arl=68.99999999999994
+size test, countfail=0, size=0.0, m=400, q=2, a=2.5002777108094048, lag=2
+power test, countfail=1656, power=0.552, m=400, q=2, a=2.5002777108094048, hit/countfail=518.0, lag=2, q1=518.0, median=518.0, q3=518.0, mean=518.0, std=0.0, cv=0.0, arl=77.99999999999994
+size test, countfail=0, size=0.0, m=400, q=2, a=2.5002777108094048, lag=3
+power test, countfail=1656, power=0.552, m=400, q=2, a=2.5002777108094048, hit/countfail=503.0, lag=3, q1=503.0, median=503.0, q3=503.0, mean=503.0, std=0.0, cv=0.0, arl=62.99999999999994
+size test, countfail=0, size=0.0, m=400, q=2, a=2.5002777108094048, lag=4
+power test, countfail=1656, power=0.552, m=400, q=2, a=2.5002777108094048, hit/countfail=501.0, lag=4, q1=501.0, median=501.0, q3=501.0, mean=501.0, std=0.0, cv=0.0, arl=60.99999999999994
+size test, countfail=0, size=0.0, m=400, q=3, a=2.795483482915183, lag=2
+power test, countfail=3000, power=1.0, m=400, q=3, a=2.795483482915183, hit/countfail=542.184, lag=2, q1=450.0, median=617.0, q3=617.0, mean=542.184, std=83.04720431176476, cv=0.15317162496821146, arl=102.18399999999991
+size test, countfail=0, size=0.0, m=400, q=3, a=2.795483482915183, lag=3
+power test, countfail=3000, power=1.0, m=400, q=3, a=2.795483482915183, hit/countfail=586.792, lag=3, q1=601.0, median=601.0, q3=601.0, mean=586.792, std=43.59950385038802, cv=0.07430146261433014, arl=146.79199999999997
+size test, countfail=0, size=0.0, m=400, q=3, a=2.795483482915183, lag=4
+power test, countfail=3000, power=1.0, m=400, q=3, a=2.795483482915183, hit/countfail=530.352, lag=4, q1=447.0, median=598.0, q3=598.0, mean=530.352, std=75.09058593458968, cv=0.14158631613454778, arl=90.35199999999992
+size test, countfail=0, size=0.0, m=400, q=3, a=2.5002777108094048, lag=2
+power test, countfail=3000, power=1.0, m=400, q=3, a=2.5002777108094048, hit/countfail=521.28, lag=2, q1=444.0, median=584.0, q3=584.0, mean=521.28, std=69.62041080028183, cv=0.13355665055302685, arl=81.27999999999992
+size test, countfail=0, size=0.0, m=400, q=3, a=2.5002777108094048, lag=3
+power test, countfail=3000, power=1.0, m=400, q=3, a=2.5002777108094048, hit/countfail=520.728, lag=3, q1=444.0, median=583.0, q3=583.0, mean=520.728, std=69.1231221517084, cv=0.13274324052424377, arl=80.7279999999999
+size test, countfail=0, size=0.0, m=400, q=3, a=2.5002777108094048, lag=4
+power test, countfail=3000, power=1.0, m=400, q=3, a=2.5002777108094048, hit/countfail=518.176, lag=4, q1=442.0, median=580.0, q3=580.0, mean=518.176, std=68.62583350313497, cv=0.1324373060565039, arl=78.17599999999999
+size test, countfail=0, size=0.0, m=400, q=6, a=2.795483482915183, lag=2
+power test, countfail=2712, power=0.904, m=400, q=6, a=2.795483482915183, hit/countfail=537.0, lag=2, q1=537.0, median=537.0, q3=537.0, mean=537.0, std=0.0, cv=0.0, arl=96.99999999999994
+size test, countfail=0, size=0.0, m=400, q=6, a=2.795483482915183, lag=3
+power test, countfail=2712, power=0.904, m=400, q=6, a=2.795483482915183, hit/countfail=521.0, lag=3, q1=521.0, median=521.0, q3=521.0, mean=521.0, std=0.0, cv=0.0, arl=80.99999999999994
+size test, countfail=0, size=0.0, m=400, q=6, a=2.795483482915183, lag=4
+power test, countfail=2712, power=0.904, m=400, q=6, a=2.795483482915183, hit/countfail=519.0, lag=4, q1=519.0, median=519.0, q3=519.0, mean=519.0, std=0.0, cv=0.0, arl=78.99999999999994
+size test, countfail=0, size=0.0, m=400, q=6, a=2.5002777108094048, lag=2
+power test, countfail=2712, power=0.904, m=400, q=6, a=2.5002777108094048, hit/countfail=533.0, lag=2, q1=533.0, median=533.0, q3=533.0, mean=533.0, std=0.0, cv=0.0, arl=92.99999999999994
+size test, countfail=0, size=0.0, m=400, q=6, a=2.5002777108094048, lag=3
+power test, countfail=2712, power=0.904, m=400, q=6, a=2.5002777108094048, hit/countfail=520.0, lag=3, q1=520.0, median=520.0, q3=520.0, mean=520.0, std=0.0, cv=0.0, arl=79.99999999999994
+size test, countfail=0, size=0.0, m=400, q=6, a=2.5002777108094048, lag=4
+power test, countfail=2808, power=0.936, m=400, q=6, a=2.5002777108094048, hit/countfail=518.0, lag=4, q1=518.0, median=518.0, q3=518.0, mean=518.0, std=0.0, cv=0.0, arl=77.99999999999994

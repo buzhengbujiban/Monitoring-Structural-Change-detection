@@ -15,6 +15,9 @@ import argparse
 from tqdm import tqdm
 from joblib import Parallel, delayed
 import multiprocessing
+from sensitive_on_k.plot_hist import calculate_stats,plot_hist
+import os
+Montnum= 500
 
 parser = argparse.ArgumentParser(description='Process some integers.')
 parser.add_argument('m', type=int, help='An integer to be read')
@@ -73,76 +76,76 @@ for n in range(m + 1, q * m):
 
 print('size test, m={}, q={}, a={}'.format(m, q, a))
 
-## update way
-residuals_list = np.full((500, n_samples-3, N), np.nan, dtype=np.float32)
-for kk in tqdm(range(500)):
-
-
-    f_t = np.random.normal(size=n_samples)    ### depending on your case
-    alphas = np.random.uniform(low=0.1, high=1.0, size=N)
-    u_it = np.random.normal(size=(n_samples, N))   ### depending on your case
-    correlated_errors = f_t[:, np.newaxis] * alphas[np.newaxis, :] + u_it
-    series_list = []
-
-    for i in range(N):
-        arma_model = sm.tsa.ArmaProcess(ar=np.r_[1, -ar_param], ma=np.r_[1, ma_param])
-        series = arma_model.generate_sample(nsample=n_samples, scale=1,
-                                            distrvs=lambda size: correlated_errors[:size[0], i])
-        series_list.append(series)
-    df = (np.array(series_list, dtype=np.float32).T)
-    model_VAR = VAR(df)
-
-    results = model_VAR.fit(selected_lag_order)
-    residuals_list[kk,:,:] = results.resid
-
-sec_dic = {}
-cnt = 0
-kk_cnt = 0
-process_dict = {}
-for kk in range(500):
-    for serx in range(N - 1):
-        for sery in range(serx + 1, N):
-            if kk == 0:
-                sec_dic[(serx, sery)] = cnt
-                cnt += 1
-            process_dict[kk_cnt] = (kk, serx, sery)
-            kk_cnt += 1
-
-
-countfail = np.zeros((500, N*(N-1)//2), dtype=bool)
-def process_countfail(kk, serx, sery):
-    residuals = residuals_list[kk]
-    y = residuals[:m, sery]
-    x = residuals[:m, serx]
-    x_with_const = sm.add_constant(x)
-    model = sm.OLS(y, x_with_const).fit()
-    beta_m = model.params[1]
-    Dm = model.cov_params()[1][1] * m
-
-    for n in range(m + 1, q * m):
-        y = residuals[:n, sery]
-        x = residuals[:n, serx]
-        x_with_const = sm.add_constant(x)
-        model_n = sm.OLS(y, x_with_const).fit()
-        beta_n = model_n.params[1]
-        Zn = n * (Dm) ** (-1 / 2) * (beta_n - beta_m)
-        if (np.abs(Zn) > bondtable[n]):
-            return True
-    return False
-
-aggCountin = Parallel(n_jobs=multiprocessing.cpu_count() // 2, verbose=10)(delayed(process_countfail)(kk, serx, sery) for kk, serx, sery in tqdm(process_dict.values()))
-for i, (kk, serx, sery) in enumerate(process_dict.values()):
-    countfail[kk, sec_dic[(serx, sery)]] = aggCountin[i]
-
-for serx in range(N - 1):
-    for sery in range(serx + 1, N):
-        print('size test, countfail={}, m={}, q={}, a={}, serx={}, sery={}\n'.format(
-            sum(countfail[:, sec_dic[(serx, sery)]]), m, q, a, serx, sery))
-
-        with open('case0_N30.txt', 'a+') as f:
-            f.writelines('size test, countfail={}, m={}, q={}, a={}, serx={}, sery={}\n'.format(
-            sum(countfail[:, sec_dic[(serx, sery)]]), m, q, a, serx, sery))
-
+# ## update way
+# residuals_list = np.full((500, n_samples-3, N), np.nan, dtype=np.float32)
+# for kk in tqdm(range(500)):
+#
+#
+#     f_t = np.random.normal(size=n_samples)    ### depending on your case
+#     alphas = np.random.uniform(low=0.1, high=1.0, size=N)
+#     u_it = np.random.normal(size=(n_samples, N))   ### depending on your case
+#     correlated_errors = f_t[:, np.newaxis] * alphas[np.newaxis, :] + u_it
+#     series_list = []
+#
+#     for i in range(N):
+#         arma_model = sm.tsa.ArmaProcess(ar=np.r_[1, -ar_param], ma=np.r_[1, ma_param])
+#         series = arma_model.generate_sample(nsample=n_samples, scale=1,
+#                                             distrvs=lambda size: correlated_errors[:size[0], i])
+#         series_list.append(series)
+#     df = (np.array(series_list, dtype=np.float32).T)
+#     model_VAR = VAR(df)
+#
+#     results = model_VAR.fit(selected_lag_order)
+#     residuals_list[kk,:,:] = results.resid
+#
+# sec_dic = {}
+# cnt = 0
+# kk_cnt = 0
+# process_dict = {}
+# for kk in range(500):
+#     for serx in range(N - 1):
+#         for sery in range(serx + 1, N):
+#             if kk == 0:
+#                 sec_dic[(serx, sery)] = cnt
+#                 cnt += 1
+#             process_dict[kk_cnt] = (kk, serx, sery)
+#             kk_cnt += 1
+#
+#
+# countfail = np.zeros((500, N*(N-1)//2), dtype=bool)
+# def process_countfail(kk, serx, sery):
+#     residuals = residuals_list[kk]
+#     y = residuals[:m, sery]
+#     x = residuals[:m, serx]
+#     x_with_const = sm.add_constant(x)
+#     model = sm.OLS(y, x_with_const).fit()
+#     beta_m = model.params[1]
+#     Dm = model.cov_params()[1][1] * m
+#
+#     for n in range(m + 1, q * m):
+#         y = residuals[:n, sery]
+#         x = residuals[:n, serx]
+#         x_with_const = sm.add_constant(x)
+#         model_n = sm.OLS(y, x_with_const).fit()
+#         beta_n = model_n.params[1]
+#         Zn = n * (Dm) ** (-1 / 2) * (beta_n - beta_m)
+#         if (np.abs(Zn) > bondtable[n]):
+#             return True
+#     return False
+#
+# aggCountin = Parallel(n_jobs=multiprocessing.cpu_count() // 2, verbose=10)(delayed(process_countfail)(kk, serx, sery) for kk, serx, sery in tqdm(process_dict.values()))
+# for i, (kk, serx, sery) in enumerate(process_dict.values()):
+#     countfail[kk, sec_dic[(serx, sery)]] = aggCountin[i]
+#
+# for serx in range(N - 1):
+#     for sery in range(serx + 1, N):
+#         print('size test, countfail={}, m={}, q={}, a={}, serx={}, sery={}\n'.format(
+#             sum(countfail[:, sec_dic[(serx, sery)]]), m, q, a, serx, sery))
+#
+#         with open('case0_N30.txt', 'a+') as f:
+#             f.writelines('size test, countfail={}, m={}, q={}, a={}, serx={}, sery={}\n'.format(
+#             sum(countfail[:, sec_dic[(serx, sery)]]), m, q, a, serx, sery))
+#
 
 
 countfail = 0
@@ -214,20 +217,20 @@ for kk in tqdm(range(500)):
     residuals_list_power[kk, :, :] = results.resid
 
 
-# sec_dic = {}
-# cnt = 0
-# kk_cnt = 0
-# process_dict = {}
-# for kk in range(500):
-#     for serx in range(N - 1):
-#         for sery in range(serx + 1, N):
-#             if kk == 0:
-#                 sec_dic[(serx, sery)] = cnt
-#                 cnt += 1
-#             process_dict[kk_cnt] = (kk, serx, sery)
-#             kk_cnt += 1
+sec_dic = {}
+cnt = 0
+kk_cnt = 0
+process_dict = {}
+for kk in range(500):
+    for serx in range(N - 1):
+        for sery in range(serx + 1, N):
+            if kk == 0:
+                sec_dic[(serx, sery)] = cnt
+                cnt += 1
+            process_dict[kk_cnt] = (kk, serx, sery)
+            kk_cnt += 1
 
-
+process_dict = {key:value for key, value in process_dict.items() if (value[1], value[2]) in [(0, 1), (13, 23)]}
 
 countfail_power = np.zeros((500, N*(N-1)//2), dtype=bool)
 hit = np.full((500, N*(N-1)//2), np.nan, dtype=np.float32)
@@ -260,14 +263,30 @@ for i, (kk, serx, sery) in enumerate(process_dict.values()):
     hit[kk, sec_dic[(serx, sery)]] = aggCountpower[i][1]
 
 
+names = os.path.splitext(os.path.basename(__file__))[0]
+
 
 for serx in range(N-1):
     for sery in range(serx+1, N):
-        print('power test, countfail={}, m={}, q={}, a={}, serx={}, sery={}, hit={}\n'.format(
-            sum(countfail_power[:, sec_dic[(serx, sery)]]), m, q, a, serx, sery, np.nansum(hit[:, sec_dic[(serx, sery)]])))
+        if (serx, sery) in [(0, 1), (13, 23)]:  ## delete
+            print('power test, countfail={}, m={}, q={}, a={}, serx={}, sery={}, hit={}\n'.format(
+                sum(countfail_power[:, sec_dic[(serx, sery)]]), m, q, a, serx, sery, np.nansum(hit[:, sec_dic[(serx, sery)]])))
 
-        with open('case0_N30.txt', 'a+') as f:
-            f.writelines('power test, countfail={}, m={}, q={}, a={}, serx={}, sery={}, hit={}\n'.format(
-            sum(countfail_power[:, sec_dic[(serx, sery)]]), m, q, a, serx, sery, np.nansum(hit[:, sec_dic[(serx, sery)]])))
+            with open(f'{names}.txt', 'a+') as f:
+                f.writelines('power test, countfail={}, m={}, q={}, a={}, serx={}, sery={}, hit={}\n'.format(
+                sum(countfail_power[:, sec_dic[(serx, sery)]]), m, q, a, serx, sery, np.nansum(hit[:, sec_dic[(serx, sery)]])))
 
+            hit_list = hit[:, sec_dic[(serx, sery)]]
+            hit_list = hit_list[hit_list!=0]
+            np.save(f"Hit_{names}_m{m}_q{q}_a{alpha}_lag{selected_lag_order}_serxsery{serx}_{sery}.npy", hit_list)
+
+            q1, median, q3, mean, std, cv, arl = calculate_stats(hit_list, m)
+            plot_hist(hit_list, m, f'Hit_{names}_m{m}_q{q}_a{alpha}_lag{selected_lag_order}_serxsery{serx}_{sery}.png')
+
+            ssPrint = 'power test, m={}, q={}, a={}, hit={}, lag={}, q1={}, median={}, q3={}, mean={}, std={}, cv={}, arl={}, serx={}, sery={}\n'.format(
+                m, q, a, np.nansum(hit_list), selected_lag_order, q1, median,
+                q3, mean, std, cv, arl, serx, sery)
+            print(ssPrint)
+            with open(f'{names}.txt', 'a+') as f:
+                f.writelines(ssPrint)
 
