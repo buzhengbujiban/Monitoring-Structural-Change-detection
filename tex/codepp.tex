@@ -1,0 +1,554 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{amsmath}
+\usepackage{booktabs} % 引入 booktabs 包以支持三线表
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{multirow}
+
+% ─── 北大红色系完整覆盖 ───────────────────────────────────────────
+\definecolor{pkured}{RGB}{140, 0, 0}       % 北大深红（主色）
+\definecolor{pkuredlight}{RGB}{180, 30, 30} % 稍亮红（block 标题）
+\definecolor{pkuredbg}{RGB}{255, 245, 245}  % 极浅红底（block 正文背景）
+
+% Block 标准样式
+\setbeamercolor{block title}{bg=pkured, fg=white}
+\setbeamercolor{block body}{bg=pkuredbg, fg=black}
+
+% Alerted block（alert block）
+\setbeamercolor{block title alerted}{bg=pkuredlight, fg=white}
+\setbeamercolor{block body alerted}{bg=pkuredbg, fg=black}
+
+% Example block（绿色默认 → 改为红色系）
+\setbeamercolor{block title example}{bg=pkured!70!black, fg=white}
+\setbeamercolor{block body example}{bg=pkuredbg, fg=black}
+
+% 修复 Madrid 主题中 frametitle / 头部 / 底栏可能残留的蓝色
+\setbeamercolor{frametitle}{bg=pkured, fg=white}
+\setbeamercolor{title in head/foot}{bg=pkured!80!black, fg=white}
+\setbeamercolor{author in head/foot}{bg=pkured, fg=white}
+\setbeamercolor{date in head/foot}{bg=pkured!60!black, fg=white}
+\setbeamercolor{section in head/foot}{bg=pkured!90!black, fg=white}
+\setbeamercolor{subsection in head/foot}{bg=pkured!70!black, fg=white}
+% ────────────────────────────────────────────────────────────────
+
+\title{Sequential Monitoring for Changes in Market Integration}
+\author{Cindy S.H. Wang}
+\institute{Peking University}
+\date{May 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Content}
+  \tableofcontents
+\end{frame}
+
+\section{Main Ideas and Contributions}
+\begin{frame}{Main Ideas}
+  \begin{itemize}
+    \item Introduce a sequential monitoring procedure for changes in market integration via VAR-approximation of a panel model with common factors.
+    \item Based on the fluctuation test by Chu et al.\ (1996), limiting distribution is free of model parameters.
+    \item Works well with unknown mixed panel components and saves computation time.
+    \item Excellent size control and power via Monte Carlo simulations (supports weak factors).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Contributions}
+  \begin{block}{Theoretical Aspect}
+    \begin{itemize}
+      \item Extend the fluctuation monitoring breakpoint detection method.
+      \item Prove the rationality of using VAR model residuals for detection.
+    \end{itemize}
+  \end{block}
+
+  \vspace{0.5cm}
+
+  \begin{block}{Empirical Aspect}
+    \begin{itemize}
+      \item Validate the method for financial market systemic risk testing.
+      \item Avoid bias from common factor estimation.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\section{Research Methodology}
+\begin{frame}{VARFL Detector}
+  \centering
+  \textbf{VAR-based Fluctuation Monitoring Framework}
+  \begin{itemize}
+    \item Panel model with common factors approximation
+    \item Residual-based fluctuation test
+    \item Sequential change-point detection
+  \end{itemize}
+\end{frame}
+
+\section{Simulation Results}
+\begin{frame}{Simulation Results}
+  \begin{itemize}
+    \item Monte Carlo simulations validate size control
+    \item High power for detecting integration changes
+    \item Robust to weak common factors
+    \item Low computational cost
+  \end{itemize}
+\end{frame}
+
+\section{Empirical Results}
+\begin{frame}{Empirical Results}
+  \begin{itemize}
+    \item Application to financial market integration
+    \item Effective detection of systemic risk changes
+    \item Practical and easy-to-implement for real data
+  \end{itemize}
+\end{frame}
+
+% 新增幻灯片
+\begin{frame}{Different Settings in Monte Carlo Simulation}
+    \begin{block}{Description}
+        This table summarizes xxx.
+    \end{block}
+ 
+    \centering
+    \captionof{Table 4.1}{Different settings for $R_{i,t}$ in Monte Carlo simulation}
+    \fontsize{10}{10}\selectfont  % 将表格字号设置为 12pt
+    \begin{tabular}{@{}ccccc@{}}  % 使用 @{} 去掉多余的空列
+        \toprule
+        DGP & $\mathbit{g}(\cdot)$ & AR Parameter & MA Parameter & Error Term $\mathbit{e}_{\mathbit{i},\mathbit{t}}$ \\
+        \midrule
+        Case 0 & ARMA(1,1) & 0.5 & 0.6 & N(0,1) \\
+        Case 1 & ARMA(1,1) & 0.5 & 0.6 & t(20) \\
+        Case 2 & ARMA(1,1) & 0.5 & 0.2 & N(0,1) \\
+        Case 3 & ARMA(2,2) & 0.5 & 0.6 & N(0,1) \\
+        Case 4 & ARMA(1,1) & 0.5 & 0.6 & Garch(1,1) \\
+        Case 5 & ARMA(1,1) & 0.5 & 0.6 & Laplace(0, 1) \\
+        Case 6 & ARMA(1,1) & 0.05 & 0.2 & N(0,1) \\
+        Case 7 & Long Memory & - & - & N(0,1) \\
+        Case 8 & ARMA(1,1) & 0.5 & 0.6 & E-Garch(1,1) \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+
+ 
+% ── 新增幻灯片：统计特征表格 ────────────────────────────────────────────
+\begin{frame}{Statistical Characteristics of the Original Sequence}
+    \begin{block}{Description}
+        This table summarizes the statistical characteristics of the original sequence.
+    \end{block}
+ 
+    \centering
+    \captionof{Table 4.2}{ Statistical characteristics of the original sequence}
+    \fontsize{10}{10}\selectfont  % 将表格字号设置为 12pt
+    \begin{tabular}{@{}lccc@{}}  
+        \toprule
+        Assets & Jarque Bera Test & Lag1/Lag2 & ADF Test P \\
+        \midrule
+        Case 0          & 0.92 & 0.69/0.26 & 4.33 \times 10^{-14} \\
+        Case 0 Residual & 1.66 & 0.01/-0.03 & 1.47 \times 10^{-23} \\
+        Case 4          & 2.98 & 0.74/0.41 & 1.94 \times 10^{-11} \\
+        Case 4 Residual & 7.36 & -0.00/-0.01 &  1.00 \times 10^{-30} \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+
+
+% ── 幻灯片：Table 4.3.1 ─────────────────────────────────────────
+\begin{frame}{Empirical Size of VARFL Model Detection in Case 0}
+    \begin{block}{Description}
+        This table reports the empirical size of the VARFL model detection in Case 0.
+    \end{block}
+ 
+    \centering
+    \captionof{Table 4.3.1}{ Empirical Size of the VARFL model detection in Case 0}
+    \fontsize{10}{10}\selectfont
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{$m = 100$}
+        & \multicolumn{2}{c}{$m = 200$}
+        & \multicolumn{2}{c}{$m = 400$} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+        & 5\% & 10\% & 5\% & 10\% & 5\% & 10\% \\
+        \midrule
+        $Q=2m$ & 4.7\% & 7.8\%  & 5.2\% & 8.6\%  & 4.4\% & 7.4\%  \\
+        $Q=3m$ & 5.3\% & 8.9\%  & 5.7\% & 9.5\%  & 4.7\% & 7.9\%  \\
+        $Q=6m$ & 6.2\% & 10.4\% & 5.8\% & 10.4\% & 6.2\% & 10.2\% \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.3.2 ─────────────────────────────────────────
+\begin{frame}{Empirical Size of VARFL Model Detection in Case 1}
+    \begin{block}{Description}
+        This table reports the empirical size of the VARFL model detection in Case 1.
+    \end{block}
+ 
+    \centering
+    \captionof{Table 4.3.2}{ Empirical Size of the VARFL model detection in Case 1}
+    \fontsize{10}{10}\selectfont
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{$m = 100$}
+        & \multicolumn{2}{c}{$m = 200$}
+        & \multicolumn{2}{c}{$m = 400$} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+        & 5\% & 10\% & 5\% & 10\% & 5\% & 10\% \\
+        \midrule
+        $Q=2m$ & 5.7\% & 8.6\%  & 4.6\% & 8.1\%  & 5.9\% & 9.4\%  \\
+        $Q=3m$ & 5.2\% & 8.9\%  & 6.2\% & 9.9\%  & 5.5\% & 10.1\% \\
+        $Q=6m$ & 6.6\% & 10.7\% & 7.1\% & 11.6\% & 6.6\% & 11.0\% \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.4（前半部分，Case 0--3）────────────────────
+\begin{frame}{Empirical Size with/without VAR Approximation (Cases 0--3)}
+    \begin{block}{Description}
+        This table reports the empirical size of FL detection with/without VAR approximation.
+    \end{block}
+ 
+    \centering
+    \captionof{}{\footnotesize Table 4.4 Empirical size of FL detection with/without VAR approximation}
+    \fontsize{6}{6}\selectfont
+    \begin{tabular}{@{}llccccc@{}}
+        \toprule
+        & & & \multicolumn{2}{c}{5\% level}
+              & \multicolumn{2}{c}{10\% level} \\
+        \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+        & Error term & Panel setting & No-VAR & VAR & No-VAR & VAR \\
+        \midrule
+        \multirow{}{}{Case 0} & \multirow{}{}{$N(0,1)$}
+            & $m=200,\ q=3m$ & 32.1\% & 5.7\% & 41.4\% & 9.5\% \\
+        & & $m=400,\ q=3m$ & 33.7\% & 4.7\% & 44.1\% & 7.9\% \\
+        & & $m=400,\ q=6m$ & 37.5\% & 6.2\% & 47.0\% & 10.2\% \\
+        \midrule
+        \multirow{}{}{Case 1} & \multirow{}{}{$t(20)$}
+            & $m=200,\ q=3m$ & 34.4\% & 6.2\% & 43.0\% & 9.9\% \\
+        & & $m=400,\ q=3m$ & 34.6\% & 5.5\% & 44.2\% & 10.1\% \\
+        & & $m=400,\ q=6m$ & 35.1\% & 6.6\% & 46.6\% & 11.0\% \\
+        \midrule
+        \multirow{}{}{Case 2} & \multirow{}{}{$N(0,1)$}
+            & $m=200,\ q=3m$ & 24.9\% & 4.9\% & 33.1\% & 8.6\% \\
+        & & $m=400,\ q=3m$ & 26.5\% & 4.9\% & 34.9\% & 7.9\% \\
+        & & $m=400,\ q=6m$ & 28.4\% & 5.2\% & 39.5\% & 9.4\% \\
+        \midrule
+        \multirow{}{}{Case 3} & \multirow{}{}{$N(0,1)$}
+            & $m=200,\ q=3m$ & 14.3\% & 4.9\% & 20.9\% & 8.7\% \\
+        & & $m=400,\ q=3m$ & 14.1\% & 4.9\% & 20.9\% & 7.6\% \\
+        & & $m=400,\ q=6m$ & 15.1\% & 5.2\% & 22.9\% & 9.2\% \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.4（后半部分，Case 4--8）────────────────────
+\begin{frame}{Empirical Size with/without VAR Approximation (Cases 4--8)}
+    \begin{block}{Description}
+        Continued: empirical size of FL detection with/without VAR approximation.
+    \end{block}
+ 
+    \centering
+    % ↓↓↓ 就是修改这一行 ↓↓↓
+    \captionof{}{\footnotesize Continued: Empirical size of FL detection with/without VAR approximation}
+    \fontsize{6}{6}\selectfont
+
+    \begin{tabular}{@{}llccccc@{}}
+        \toprule
+        & & & \multicolumn{2}{c}{5\% level}
+              & \multicolumn{2}{c}{10\% level} \\
+        \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+        & Error term & Panel setting & No-VAR & VAR & No-VAR & VAR \\
+        \midrule
+        \multirow{}{}{Case 4} & \multirow{}{}{GARCH(1,1)}
+            & $m=200,\ q=3m$ & 34.7\% & 5.7\%  & 43.0\% & 9.3\%  \\
+        & & $m=400,\ q=3m$ & 36.3\% & 6.2\%  & 46.0\% & 10.2\% \\
+        & & $m=400,\ q=6m$ & 40.1\% & 7.4\%  & 49.3\% & 11.9\% \\
+        \midrule
+        \multirow{}{}{Case 5} & \multirow{}{}{Laplace}
+            & $m=200,\ q=3m$ & 35.7\% & 9.8\%  & 44.3\% & 14.4\% \\
+        & & $m=400,\ q=3m$ & 38.1\% & 9.7\%  & 47.3\% & 14.2\% \\
+        & & $m=400,\ q=6m$ & 40.3\% & 11.2\% & 49.9\% & 16.3\% \\
+        \midrule
+        \multirow{}{}{Case 6} & \multirow{}{}{$N(0,1)$}
+            & $m=200,\ q=3m$ & 6.7\%  & 5.2\% & 11.6\% & 9.0\%  \\
+        & & $m=400,\ q=3m$ & 6.3\%  & 4.4\% & 10.5\% & 7.7\%  \\
+        & & $m=400,\ q=6m$ & 8.0\%  & 5.4\% & 12.5\% & 9.7\%  \\
+        \midrule
+        \multirow{}{}{Case 7} & \multirow{}{}{$N(0,1)$}
+            & $m=200,\ q=3m$ & 6.5\%  & 6.1\% & 10.7\% & 9.5\%  \\
+        & & $m=400,\ q=3m$ & 5.5\%  & 5.2\% & 12.7\% & 10.0\% \\
+        & & $m=400,\ q=6m$ & 5.5\%  & 5.0\% & 11.9\% & 10.5\% \\
+        \midrule
+        \multirow{}{}{Case 8} & \multirow{}{}{E-GARCH}
+            & $m=200,\ q=3m$ & 34.5\% & 6.0\% & 43.0\% & 9.7\%  \\
+        & & $m=400,\ q=3m$ & 36.4\% & 5.4\% & 45.2\% & 9.9\%  \\
+        & & $m=400,\ q=6m$ & 39.9\% & 7.4\% & 49.6\% & 11.6\% \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.5.1 ─────────────────────────────────────────
+\begin{frame}{Empirical Size with Different VAR Lags for Case 0}
+    \begin{block}{Description}
+        This table reports the empirical size with different VAR lags for Case 0.
+    \end{block}
+ 
+    \centering
+    \captionof{}{\footnotesize Table 4.5.1 Empirical Size with different VAR lags for Case 0}
+    \fontsize{8}{10}\selectfont
+    \begin{tabular}{@{}llcccccc@{}}
+        \toprule
+        & & \multicolumn{2}{c}{$m = 100$}
+          & \multicolumn{2}{c}{$m = 200$}
+          & \multicolumn{2}{c}{$m = 400$} \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+        & & 5\% & 10\% & 5\% & 10\% & 5\% & 10\% \\
+        \midrule
+        \multirow{}{}{$q=2m$}
+          & Lag=2 & 6.3\% & 8.2\%  & 5.7\% & 9.3\%  & 6.2\% & 9.5\%  \\
+          & Lag=3 & 5.0\% & 8.0\%  & 4.2\% & 8.0\%  & 5.5\% & 8.6\%  \\
+          & Lag=4 & 4.5\% & 7.0\%  & 5.0\% & 7.7\%  & 4.6\% & 7.5\%  \\
+        \midrule
+        \multirow{}{}{$q=3m$}
+          & Lag=2 & 7.0\% & 10.0\% & 5.9\% & 9.6\%  & 5.9\% & 10.9\% \\
+          & Lag=3 & 5.3\% & 9.4\%  & 5.1\% & 9.9\%  & 5.7\% & 8.9\%  \\
+          & Lag=4 & 5.3\% & 8.8\%  & 4.8\% & 8.5\%  & 5.5\% & 9.4\%  \\
+        \midrule
+        \multirow{}{}{$q=6m$}
+          & Lag=2 & 6.8\% & 10.3\% & 7.4\% & 11.1\% & 7.4\% & 12.5\% \\
+          & Lag=3 & 6.2\% & 9.4\%  & 6.0\% & 9.6\%  & 5.6\% & 10.7\% \\
+          & Lag=4 & 5.9\% & 9.6\%  & 6.3\% & 9.0\%  & 5.5\% & 9.7\%  \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.6.1 ─────────────────────────────────────────
+\begin{frame}{Empirical Power \& 1st-Hitting Time in Case 0}
+    \begin{block}{Description}
+        This table reports the empirical power and 1st-hitting time using the VARFL model in Case 0.
+    \end{block}
+ 
+    \centering
+    \captionof{}{\footnotesize Table 4.6.1 Empirical Power \& 1st-hitting time using the VARFL model in Case 0}
+    \fontsize{10}{10}\selectfont
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{$m = 100$}
+        & \multicolumn{2}{c}{$m = 200$}
+        & \multicolumn{2}{c}{$m = 400$} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+        & $q=3$ & $q=6$ & $q=3$ & $q=6$ & $q=3$ & $q=6$ \\
+        \midrule
+        Empirical Power
+            & 30.4\% & 34.5\% & 52.2\% & 57.9\% & 83.5\% & 89.0\% \\
+        Avg 1st-hitting/break time
+            & 159/110 & 189/110 & 318/220 & 368/220 & 609/440 & 661/440 \\
+        \bottomrule
+    \end{tabular}
+ 
+    \vspace{0.3cm}
+\begin{flushleft}
+    {\fontsize{9}{11}\selectfont Note: $\alpha = 10\%$}
+\end{flushleft}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.7.1 ─────────────────────────────────────────
+\begin{frame}{Empirical 1st-Hitting Time of Case 0}
+    \begin{block}{Description}
+        This table reports the empirical 1st-hitting time statistics of Case 0.
+    \end{block}
+ 
+    \centering
+    \captionof{}{\footnotesize Table 4.7.1 Empirical 1st-hitting time of Case 0}
+    \fontsize{7}{9}\selectfont
+    \begin{tabular}{@{}llccccccc@{}}
+        \toprule
+        & & 1st Q & Median & 3rd Q & Mean & Std & CV & ARL \\
+        \midrule
+        \multicolumn{9}{l}{\textit{$m = 200$}} \\
+        \multirow{}{}{$q=3$}
+          & Lag=2 & 251 & 300 & 371 & 323 & 94  & 0.29 & 103 \\
+          & Lag=3 & 251 & 290 & 365 & 317 & 91  & 0.29 & 97  \\
+          & Lag=4 & 250 & 293 & 365 & 318 & 90  & 0.28 & 98  \\
+        \multirow{}{}{$q=6$}
+          & Lag=2 & 254 & 304 & 413 & 370 & 185 & 0.50 & 150 \\
+          & Lag=3 & 256 & 306 & 417 & 368 & 176 & 0.48 & 148 \\
+          & Lag=4 & 252 & 303 & 405 & 361 & 169 & 0.47 & 141 \\
+        \midrule
+        \multicolumn{9}{l}{\textit{$m = 400$}} \\
+        \multirow{}{}{$q=3$}
+          & Lag=2 & 497 & 552 & 660 & 598 & 151 & 0.25 & 158 \\
+          & Lag=3 & 500 & 562 & 672 & 610 & 158 & 0.26 & 170 \\
+          & Lag=4 & 503 & 560 & 662 & 604 & 150 & 0.25 & 164 \\
+        \multirow{}{}{$q=6$}
+          & Lag=2 & 501 & 572 & 710 & 668 & 294 & 0.44 & 228 \\
+          & Lag=3 & 503 & 568 & 698 & 652 & 260 & 0.40 & 212 \\
+          & Lag=4 & 504 & 569 & 696 & 652 & 267 & 0.41 & 212 \\
+        \bottomrule
+    \end{tabular}
+ 
+    \vspace{0.2cm}
+    \\[5pt] % 加一行小间距，更美观
+\begin{flushleft}
+    {\fontsize{9}{11}\selectfont Note: $\alpha = 10\%$}
+\end{flushleft}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.9 ───────────────────────────────────────────
+\begin{frame}{Empirical Size of VARFL Model Detection ($N=30$) in Case 0}
+    \begin{block}{Description}
+        This table reports the empirical size of VARFL model detection with $N=30$ in Case 0.
+    \end{block}
+ 
+    \centering
+    \captionof{}{\footnotesize Table 4.9 Empirical Size of VARFL model detection ($N=30$) in Case 0}
+    \fontsize{9}{11}\selectfont
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{$m=100,\ q=3m$}
+        & \multicolumn{2}{c}{$m=200,\ q=3m$}
+        & \multicolumn{2}{c}{$m=200,\ q=6m$} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+        Pairs & $\alpha=5\%$ & $10\%$ & $5\%$ & $10\%$ & $5\%$ & $10\%$ \\
+        \midrule
+        (0, 1)   & 4.8\% & 6.6\%  & 4.4\% & 6.6\%  & 4.6\% & 9.8\%  \\
+        (0, 2)   & 6.6\% & 10.2\% & 4.4\% & 7.2\%  & 4.2\% & 10.2\% \\
+        (2, 3)   & 6.6\% & 9.0\%  & 4.8\% & 9.6\%  & 5.2\% & 9.6\%  \\
+        $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\
+        (28, 29) & 5.4\% & 9.2\%  & 6.8\% & 11.2\% & 7.0\% & 11.4\% \\
+        \midrule
+        \textbf{Avg} & \textbf{5.3\%} & \textbf{8.5\%} & \textbf{5.4\%} & \textbf{9.1\%} & \textbf{5.9\%} & \textbf{10.0\%} \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.10（Empirical Power 部分）──────────────────
+\begin{frame}{Empirical Power of VARFL Model ($N=5$) in Case 0}
+    \begin{block}{Description}
+        This table reports the empirical power of the VARFL model with $N=5$ in Case 0.
+    \end{block}
+ 
+    \centering
+    \captionof{}{\footnotesize Table 4.10 Empirical Power of VARFL model ($N=5$) in Case 0}
+    \fontsize{8}{10}\selectfont
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Pairs & Metric & $m=100,\ q=3m$ & $m=200,\ q=3m$ & $m=200,\ q=6m$ \\
+        \midrule
+        (0, 1) & Empirical Power & 28.2\% & 53.8\% & 57.8\% \\
+        (0, 2) & Empirical Power & 33.4\% & 56.2\% & 58.6\% \\
+        (0, 3) & Empirical Power & 29.4\% & 45.0\% & 50.6\% \\
+        (0, 4) & Empirical Power & 23.0\% & 35.0\% & 43.8\% \\
+        (1, 2) & Empirical Power & 15.6\% & 21.8\% & 47.6\% \\
+        (1, 3) & Empirical Power & 52.0\% & 88.8\% & 98.8\% \\
+        (1, 4) & Empirical Power & 42.8\% & 75.6\% & 95.6\% \\
+        (2, 3) & Empirical Power & 10.8\% & 15.2\% & 16.0\% \\
+        (2, 4) & Empirical Power & 10.2\% & 18.8\% & 18.6\% \\
+        (3, 4) & Empirical Power &  7.4\% &  9.0\% & 11.4\% \\
+        \midrule
+        \textbf{Avg} & \textbf{Empirical Power}
+            & \textbf{25.28\%} & \textbf{41.92\%} & \textbf{49.88\%} \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+ 
+% ── 幻灯片：Table 4.10（1st-Hitting Time 部分）─────────────────
+\begin{frame}{Avg 1st-Hitting Time of VARFL Model ($N=5$) in Case 0}
+    \begin{block}{Description}
+        This table reports the average 1st-hitting/break time of the VARFL model with $N=5$ in Case 0.
+    \end{block}
+ 
+    \centering
+   \captionof{}{\footnotesize Table 4.10 Avg 1st-hitting/break time of VARFL model ($N=5$) in Case 0 (continued)}
+    \fontsize{8}{10}\selectfont
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Pairs & Metric & $m=100,\ q=3m$ & $m=200,\ q=3m$ & $m=200,\ q=6m$ \\
+        \midrule
+        (0, 1) & Avg 1st-hitting/break time & 156/110 & 326/220 & 368/220 \\
+        (0, 2) & Avg 1st-hitting/break time & 149/110 & 306/220 & 350/220 \\
+        (0, 3) & Avg 1st-hitting/break time & 151/110 & 316/220 & 377/220 \\
+        (0, 4) & Avg 1st-hitting/break time & 152/110 & 323/220 & 371/220 \\
+        (1, 2) & Avg 1st-hitting/break time & 183/110 & 399/220 & 567/220 \\
+        (1, 3) & Avg 1st-hitting/break time & 194/110 & 364/220 & 404/220 \\
+        (1, 4) & Avg 1st-hitting/break time & 194/110 & 386/220 & 471/220 \\
+        (2, 3) & Avg 1st-hitting/break time & 148/110 & 302/220 & 368/220 \\
+        (2, 4) & Avg 1st-hitting/break time & 147/110 & 304/220 & 347/220 \\
+        (3, 4) & Avg 1st-hitting/break time & 136/110 & 253/220 & 330/220 \\
+        \midrule
+        \textbf{Avg} & \textbf{Avg 1st-hitting/break time}
+            & \textbf{161/110} & \textbf{328/220} & \textbf{395/220} \\
+        \bottomrule
+    \end{tabular}
+ 
+    \vspace{0.2cm}
+\begin{flushleft}
+    {\fontsize{9}{11}\selectfont Note: $\alpha = 10\%$}
+\end{flushleft}
+\end{frame}
+ 
+
+% ── 幻灯片：Figure 4.2（Distribution Hitting Time Subplots）
+\begin{frame}{Distribution Hitting Time Subplots for Case 0}
+    \begin{block}{Description}
+        Subplots (i)-(iii) show Case 0 with m=100,q=2; m=200,q=2; m=200,q=6, indicating more data means more timeliness. Subplots (iv)-(vi) show different lags (1-3) for m=200,q=6, showing lag parameter is not sensitive.
+    \end{block}
+ 
+    \centering
+    % 插入图片，使用scale参数调整大小以适应页面
+    \includegraphics[width=0.9\textwidth]{image4.2.png}
+    
+    % 如果需要，可以在这里添加注释
+    % \vspace{0.2cm}
+    % {\fontsize{9}{11}\selectfont Note: Your note here.}
+\end{frame}
+
+
+% ── 幻灯片：Figure 4.2（Distribution Hitting Time Subplots）
+\begin{frame}{time-series plots of prices for G7 assets and hedging assets}
+    \begin{block}{Description}
+        Figure 5.2 time-series plots of prices for G7 assets and hedging assets
+    \end{block}
+ 
+    \centering
+    % 插入图片，使用scale参数调整大小以适应页面
+    \includegraphics[width=0.9\textwidth]{image5.2.png}
+    
+    % 如果需要，可以在这里添加注释
+    % \vspace{0.2cm}
+    % {\fontsize{9}{11}\selectfont Note: Your note here.}
+\end{frame}
+
+
+
+% ── 幻灯片：Figure 4.2（Distribution Hitting Time Subplots）
+\begin{frame}{Gold Pairs Analysis  predict breakpoints}
+    \begin{block}{Description}
+        Gold Pairs Analysis: From 2007-07-02-2008-07-09 insample to predict breakpoints in 2008-07-09-2010-08-09With alpha=0.05, m=252, q=3, lag=3
+    \end{block}
+\begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{image5.6.png}
+        \caption{Enter Caption}
+        \label{fig:placeholder}
+    \end{figure}
+        \centering
+    % 插入图片，使用scale参数调整大小以适应页面
+    \includegraphics[width=0.4\textwidth]{5.3.png}
+    
+    % 如果需要，可以在这里添加注释
+    % \vspace{0.2cm}
+    % {\fontsize{9}{11}\selectfont Note: Your note here.}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \Huge{Thank You!}
+\end{frame}
+
+\end{document}
